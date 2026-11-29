@@ -30,6 +30,8 @@ jobs:
       - name: Checkout Submodules
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          # .gitmodules uses SSH URLs; the runner has no SSH key, so fetch the public ones over HTTPS
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
           git submodule update --init --recursive Auto_nav2 Auto_Cams
         shell: bash
 
