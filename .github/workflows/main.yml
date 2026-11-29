@@ -25,7 +25,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Full history required for commitlint
-          submodules: recursive
+
+      # Auto_Gui (laptop GUI) is private and not built here, and github.token can't read it
+      - name: Checkout Submodules
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git submodule update --init --recursive Auto_nav2 Auto_Cams
+        shell: bash
 
       # # ── Step 2: fuck commit linting ────────────────────────────────────
       # - name: Lint Commit Messages

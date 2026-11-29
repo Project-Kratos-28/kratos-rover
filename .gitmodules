@@ -6,3 +6,7 @@
 	path = Auto_Cams
 	url = git@github.com:Project-Kratos-28/Auto_Cams.git
 	branch = main
+[submodule "Auto_Gui"]
+	path = Auto_Gui
+	url = git@github.com:Project-Kratos-28/Auto_Gui.git
+	branch = main
